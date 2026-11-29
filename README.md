@@ -20,6 +20,28 @@ preset is detected automatically. No environment variables are needed.
 
 **Through the CLI:** from this folder run `npx vercel`, then `npx vercel --prod`.
 
+## Turn on direct sending
+
+The popup posts to `app/api/contact/route.ts`, which sends the email through
+[Resend](https://resend.com). Until it is configured, visitors are told sending
+is off and can use their email app instead.
+
+1. Create a Resend account using the inbox that should receive messages.
+2. Create an API key in the Resend dashboard.
+3. In Vercel, open *Project Settings > Environment Variables* and add
+   `RESEND_API_KEY` (the key) and `CONTACT_TO` (the receiving address).
+4. Redeploy, then send yourself a test message.
+
+For local testing, copy `.env.example` to `.env.local`, fill it in and restart
+`npm run dev`.
+
+**Sender address:** the default `onboarding@resend.dev` is a Resend test sender
+that delivers only to your own account's address. To deliver elsewhere or use
+your own sender, verify a domain in Resend and set `CONTACT_FROM`.
+
+The route validates input, has a hidden bot trap and allows three messages per
+visitor in ten minutes on each server instance.
+
 ## Make it yours
 
 | What                                   | Where                    |
@@ -54,8 +76,8 @@ text, so edit or replace them along with the project list.
 - Four interactive project previews, each with a case study popup
 - A layered "full stack" explorer linked to the projects
 - A career timeline drawn as a git graph; every commit opens a popup
-- A "Start a project" popup that writes an email draft (it opens the
-  visitor's email app; there is no server or form backend)
+- A "Start a project" popup that sends the message straight from the page
+  (needs the setup below), with "open in email app" and "copy" as backups
 - A one-time welcome popup, and a live clock for the engineer's time zone
 - Throwable stickers over the hero
 - Four colour moods, each with light and dark versions

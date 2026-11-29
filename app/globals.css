@@ -130,7 +130,8 @@ a {
   color: inherit;
 }
 button,
-input {
+input,
+textarea {
   font: inherit;
   color: inherit;
 }
@@ -1784,6 +1785,40 @@ html:has(dialog[open]) {
 }
 .brief-message {
   white-space: pre-wrap;
+}
+
+.brief-send {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+.brief input.trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.brief input:user-invalid {
+  border-color: var(--orchid);
+}
+.brief-send .modal-actions [role="status"] {
+  flex-basis: 100%;
+  font-weight: 600;
+}
+.brief-send .modal-actions [role="status"]:empty {
+  display: none;
+}
+.sent {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding: 36px 0 20px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.sent h3 {
+  font-size: 2rem;
 }
 
 /* One-time tip */
