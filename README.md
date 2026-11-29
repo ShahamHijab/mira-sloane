@@ -1,4 +1,4 @@
-# Mira Solane — portfolio demo
+# Mira Sloane — portfolio demo
 
 A one-page Next.js (App Router, TypeScript) portfolio for a software engineer.
 The profile is **sample content**: the name, employers, projects, figures and

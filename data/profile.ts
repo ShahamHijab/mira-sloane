@@ -5,7 +5,7 @@
 
 export const profile = {
   firstName: "Mira",
-  lastName: "Solane",
+  lastName: "Sloane",
   initials: "MS",
   role: "Software engineer",
   intro:
@@ -17,7 +17,7 @@ export const profile = {
     { label: "LinkedIn", href: "https://www.linkedin.com/" },
   ],
   demoNote:
-    "Sample portfolio. Mira Solane, her employers, projects and figures are invented for demonstration.",
+    "Sample portfolio. Mira Sloane, her employers, projects and figures are invented for demonstration.",
 };
 
 export type ShapeId = "interfaces" | "systems" | "intelligence";
